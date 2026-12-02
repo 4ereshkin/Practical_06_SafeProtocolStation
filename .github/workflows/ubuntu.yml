@@ -1,0 +1,19 @@
+name: Ubuntu build and tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt and build dependencies
+        run: ./setup-ubuntu.sh
+      - name: Build
+        run: ./build.sh
+      - name: Test model, UDP and GUI
+        run: ./run.sh tests

@@ -2,6 +2,30 @@
 
 Самостоятельное приложение **C++17 / Qt 6 Widgets**: автомат полётных состояний, валидация, безопасное поведение при потере связи, собственный бинарный протокол, CRC и подтверждения команд. Репозиторий независим от практики №5.
 
+## Ubuntu: клонирование, сборка и демонстрация
+
+Поддерживаются Ubuntu **22.04 / 24.04 LTS** и Qt **6.2+**. Windows, WSL и Qt Creator на Ubuntu не требуются. Нужен обычный графический рабочий стол Ubuntu.
+
+```bash
+git clone https://github.com/4ereshkin/Practical_06_SafeProtocolStation.git
+cd Practical_06_SafeProtocolStation
+./setup-ubuntu.sh   # установка зависимостей через apt; запросит sudo
+./build.sh
+./run.sh tests
+./demo.sh           # станция и эмулятор; после закрытия станции эмуляторы завершатся
+```
+
+Для отдельных окон/терминалов:
+
+```bash
+./run.sh station
+./run.sh simulator
+```
+
+Перед тестами закройте запущенные station/simulator: тесты занимают те же UDP-порты. Повторная сборка после `git pull`: `./build.sh`. Запускайте GUI из графической сессии, без sudo. Скрипты имеют LF-окончания строк и исполняемые Git-права; после обычного `git clone` chmod не нужен.
+
+Проверка CI находится в `.github/workflows/ubuntu.yml`; локальная проверка чистых Ubuntu-контейнеров описана в [отчёте](docs/UBUNTU.md).
+
 ## Запуск на этом компьютере
 
 1. Откройте `start-station.cmd` или выполните `./run.ps1 station` в PowerShell.
@@ -29,7 +53,7 @@
 ./run.ps1 tests
 ```
 
-На другой машине: Qt 6.4+ (Core, Widgets, Network, Test), CMake 3.21+, C++17. Откройте `CMakeLists.txt` в Qt Creator и выберите установленный Qt Kit. Для Windows используйте отдельный `build-windows`, поскольку `build` здесь содержит Linux-сборку. MSVC получает `/utf-8`.
+На другой машине: Qt 6.2+ (Core, Widgets, Network, Test), CMake 3.21+, C++17. Откройте `CMakeLists.txt` в Qt Creator и выберите установленный Qt Kit. Для Windows используйте отдельный `build-windows`, поскольку `build` здесь содержит Linux-сборку. MSVC получает `/utf-8`.
 
 ```bash
 cmake -S . -B build-local -DCMAKE_BUILD_TYPE=Debug

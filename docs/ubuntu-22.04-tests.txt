@@ -1,0 +1,60 @@
+Start testing: Dec 02 10:13 UTC
+----------------------------------------------------------
+1/2 Testing: core_tests
+1/2 Test: core_tests
+Command: "/tmp/practice6/core_tests"
+Directory: /tmp/practice6
+"core_tests" start time: Dec 02 10:13 UTC
+Output:
+----------------------------------------------------------
+********* Start testing of Tests *********
+Config: Using QtTest library 6.2.4, Qt 6.2.4 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 11.3.0), ubuntu 22.04
+PASS   : Tests::initTestCase()
+PASS   : Tests::stateMachine()
+PASS   : Tests::takeoffTimeout()
+PASS   : Tests::validation()
+PASS   : Tests::rejectedDoesNotUpdateModel()
+PASS   : Tests::linkHierarchy()
+PASS   : Tests::retryThreeAttemptsAndAck()
+PASS   : Tests::crcAndProtocol()
+PASS   : Tests::startupPolicyAndFault()
+PASS   : Tests::udpSequenceWrapAndCorruption()
+PASS   : Tests::csv()
+PASS   : Tests::cleanupTestCase()
+Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 67ms
+********* Finished testing of Tests *********
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"core_tests" end time: Dec 02 10:13 UTC
+"core_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: gui_tests
+2/2 Test: gui_tests
+Command: "/tmp/practice6/gui_tests"
+Directory: /tmp/practice6
+"gui_tests" start time: Dec 02 10:13 UTC
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of GuiTests *********
+Config: Using QtTest library 6.2.4, Qt 6.2.4 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 11.3.0), ubuntu 22.04
+PASS   : GuiTests::initTestCase()
+QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
+PASS   : GuiTests::endToEnd()
+PASS   : GuiTests::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 8511ms
+********* Finished testing of GuiTests *********
+<end of output>
+Test time =   8.52 sec
+----------------------------------------------------------
+Test Passed.
+"gui_tests" end time: Dec 02 10:13 UTC
+"gui_tests" time elapsed: 00:00:08
+----------------------------------------------------------
+
+End testing: Dec 02 10:13 UTC
