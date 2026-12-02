@@ -6,6 +6,8 @@ enum class FlightMode: quint8 { Idle, Armed, Takeoff, Cruise, Return, Land, Faul
 enum class LinkState { Normal, Degraded, Lost, Recovering };
 QString modeName(FlightMode mode);
 QString linkName(LinkState state);
+constexpr quint8 CMD_AUTONOMOUS=0x80;
+QString commandName(quint8 command);
 Q_DECLARE_METATYPE(FlightMode)
 Q_DECLARE_METATYPE(LinkState)
 struct ProtocolHeader {
@@ -17,36 +19,38 @@ struct ProtocolHeader {
 struct Frame { ProtocolHeader header; QByteArray payload; };
 class MyProtocolParser {
 public:
-    enum Message: quint8 { TelemetryMessage=1, Command=2, Ack=3, Registration=4 };
+    enum Message: quint8 { TelemetryMessage=1, Command=2, Ack=3, Registration=4, RecoveryProbe=5 };
     static quint16 crc16(const QByteArray &bytes);
     static QByteArray encode(quint16 seq,quint8 sysid,quint8 msgid,const QByteArray &payload,quint8 version=1);
     static bool decode(const QByteArray &bytes,Frame &frame,QString &reason);
 };
 struct Telemetry {
-    double lat=55.75,lon=37.61,alt=0,gnss=0;
+    double lat=55.75,lon=37.61,alt=0;
     qint64 timestamp=0;
     FlightMode mode=FlightMode::Idle;
-    bool sensorFault=false;
+    bool sensorFault=false,autonomous=false;
 };
 Q_DECLARE_METATYPE(Telemetry)
 QByteArray encodeTelemetry(const Telemetry &t);
 bool decodeTelemetry(const QByteArray &bytes,Telemetry &t);
+QByteArray encodeRegistration(quint32 address,quint16 port);
+bool decodeRegistration(const QByteArray &bytes,quint32 &address,quint16 &port);
 class FlightStateMachine: public QObject {
     Q_OBJECT
 public:
-    explicit FlightStateMachine(QObject *parent=nullptr,int takeoffTimeoutMs=30000);
+    using QObject::QObject;
     FlightMode mode() const { return current_; }
-    bool requestTransition(FlightMode next,bool linkOk=true,bool navOk=true);
+    bool requestTransition(FlightMode next);
     static bool allowed(FlightMode from,FlightMode to);
     void rollback(FlightMode previous);
     void sensorFault();
+    void autonomousReturn();
 signals:
     void modeChanged(FlightMode mode);
     void transitionRejected(QString reason);
 private:
     void enter(FlightMode next);
     FlightMode current_=FlightMode::Idle;
-    QTimer timeout_;
 };
 class TelemetryValidator {
 public:
@@ -70,20 +74,20 @@ private:
     void change(LinkState state);
     LinkState state_=LinkState::Lost; qint64 last_=0;
 };
-struct PendingCommand { quint32 token=0; FlightMode mode=FlightMode::Idle; double height=30; int attempts=0; qint64 sent=0; };
+struct PendingCommand { quint32 token=0; quint8 command=0; double height=30; int attempts=0; qint64 sent=0; };
 Q_DECLARE_METATYPE(PendingCommand)
 class CommandTracker: public QObject {
     Q_OBJECT
 public:
     using QObject::QObject;
     bool busy() const { return !pending_.isEmpty(); }
-    quint32 sendCommand(FlightMode mode,double height,qint64 now);
-    bool onAckReceived(quint32 token,FlightMode mode,bool accepted);
+    quint32 sendCommand(quint8 command,double height,qint64 now);
+    bool onAckReceived(quint32 token,quint8 command,bool accepted);
     void checkPending(qint64 now);
 signals:
     void transmit(PendingCommand command);
-    void acknowledged(FlightMode mode,bool accepted);
-    void commandTimedOut(FlightMode mode,QString reason);
+    void acknowledged(quint8 command,bool accepted);
+    void commandTimedOut(quint8 command,QString reason);
 private:
     QMap<quint32,PendingCommand> pending_; quint32 nextToken_=QRandomGenerator::global()->generate();
 };
@@ -95,7 +99,8 @@ public:
     void sendCommand(PendingCommand command);
 signals:
     void telemetryReceived(int sysid,Telemetry data);
-    void ackReceived(quint32 token,FlightMode mode,bool accepted);
+    void ackReceived(quint32 token,quint8 command,bool accepted);
+    void recoveryAttempt();
     void malformed(QString reason);
     void sequenceGap(int count);
 private:
@@ -132,7 +137,8 @@ signals:
     void linkStateChanged(LinkState state);
     void event(QString severity,int sysid,QString reason);
     void status(QString text,bool error);
-    void qualityChanged(quint64 received,quint64 malformed,quint64 rejected,quint64 lost);
+    void qualityChanged(quint64 received,quint64 errors,quint64 lost);
+    void autonomousChanged(bool active);
     void commandAvailabilityChanged();
 private:
     void tick();
@@ -140,6 +146,6 @@ private:
     MyProtocolManager manager_; FlightStateMachine fsm_; TelemetryValidator validator_;
     LinkMonitor link_; CommandTracker tracker_; QTimer timer_;
     FlightMode beforeCommand_=FlightMode::Idle;
-    qint64 lastValid_=0; bool navOk_=false,sensorFaultActive_=false;
-    quint64 received_=0,malformed_=0,rejected_=0,lost_=0;
+    bool sensorFaultActive_=false,autonomyRequested_=false,autonomous_=false;
+    quint64 received_=0,errors_=0,lost_=0;
 };

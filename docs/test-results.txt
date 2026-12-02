@@ -1,17 +1,17 @@
-Start testing: Dec 02 12:35 MSK
+Start testing: Dec 02 13:46 MSK
 ----------------------------------------------------------
 1/2 Testing: core_tests
 1/2 Test: core_tests
 Command: "/mnt/d/oni-practices/Practical_06_SafeProtocolStation/build/core_tests"
 Directory: /mnt/d/oni-practices/Practical_06_SafeProtocolStation/build
-"core_tests" start time: Dec 02 12:35 MSK
+"core_tests" start time: Dec 02 13:46 MSK
 Output:
 ----------------------------------------------------------
 ********* Start testing of Tests *********
 Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
 PASS   : Tests::initTestCase()
 PASS   : Tests::stateMachine()
-PASS   : Tests::takeoffTimeout()
+PASS   : Tests::registrationPayload()
 PASS   : Tests::validation()
 PASS   : Tests::rejectedDoesNotUpdateModel()
 PASS   : Tests::linkHierarchy()
@@ -21,13 +21,13 @@ PASS   : Tests::startupPolicyAndFault()
 PASS   : Tests::udpSequenceWrapAndCorruption()
 PASS   : Tests::csv()
 PASS   : Tests::cleanupTestCase()
-Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 213ms
+Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 163ms
 ********* Finished testing of Tests *********
 <end of output>
-Test time =   0.23 sec
+Test time =   0.18 sec
 ----------------------------------------------------------
 Test Passed.
-"core_tests" end time: Dec 02 12:35 MSK
+"core_tests" end time: Dec 02 13:46 MSK
 "core_tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -35,25 +35,37 @@ Test Passed.
 2/2 Test: gui_tests
 Command: "/mnt/d/oni-practices/Practical_06_SafeProtocolStation/build/gui_tests"
 Directory: /mnt/d/oni-practices/Practical_06_SafeProtocolStation/build
-"gui_tests" start time: Dec 02 12:35 MSK
+"gui_tests" start time: Dec 02 13:46 MSK
 Output:
 ----------------------------------------------------------
 ********* Start testing of GuiTests *********
 Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
 PASS   : GuiTests::initTestCase()
-QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
-PASS   : GuiTests::endToEnd()
+PASS   : GuiTests::registrationRequired()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+PASS   : GuiTests::variantThreeEndToEnd()
+QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
+PASS   : GuiTests::quarantineSource()
 PASS   : GuiTests::cleanupTestCase()
-Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 8332ms
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 20632ms
 ********* Finished testing of GuiTests *********
 <end of output>
-Test time =   8.36 sec
+Test time =  20.66 sec
 ----------------------------------------------------------
 Test Passed.
-"gui_tests" end time: Dec 02 12:36 MSK
-"gui_tests" time elapsed: 00:00:08
+"gui_tests" end time: Dec 02 13:47 MSK
+"gui_tests" time elapsed: 00:00:20
 ----------------------------------------------------------
 
-End testing: Dec 02 12:36 MSK
+End testing: Dec 02 13:47 MSK

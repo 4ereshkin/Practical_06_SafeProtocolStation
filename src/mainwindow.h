@@ -8,9 +8,8 @@ public:
 private:
     void refreshCommands();
     TelemetryModel model_; FlightLogger logger_;
-    QLabel *mode_,*link_,*telemetry_,*quality_,*status_;
+    QLabel *mode_,*link_,*telemetry_,*quality_,*status_,*autonomous_;
     QDoubleSpinBox *height_;
     QListWidget *log_;
     QMap<FlightMode,QPushButton*> buttons_;
-    bool lostDialogShown_=false;
 };

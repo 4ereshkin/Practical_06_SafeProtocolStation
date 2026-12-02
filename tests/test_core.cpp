@@ -7,23 +7,23 @@ private slots:
     void stateMachine() {
         FlightStateMachine f;QSignalSpy rejected(&f,&FlightStateMachine::transitionRejected);
         QCOMPARE(f.mode(),FlightMode::Idle);QVERIFY(!f.requestTransition(FlightMode::Takeoff));QCOMPARE(rejected.count(),1);
-        QVERIFY(f.requestTransition(FlightMode::Armed));QVERIFY(!f.requestTransition(FlightMode::Takeoff,false,true));
-        QVERIFY(!f.requestTransition(FlightMode::Takeoff,true,false));QVERIFY(f.requestTransition(FlightMode::Takeoff));
+        QVERIFY(f.requestTransition(FlightMode::Armed));QVERIFY(f.requestTransition(FlightMode::Takeoff));
         f.rollback(FlightMode::Armed);QCOMPARE(f.mode(),FlightMode::Armed);
         f.sensorFault();QCOMPARE(f.mode(),FlightMode::Fault);QVERIFY(!f.requestTransition(FlightMode::Takeoff));
         QVERIFY(f.requestTransition(FlightMode::Land));QVERIFY(f.requestTransition(FlightMode::Idle));
     }
-    void takeoffTimeout() {
-        FlightStateMachine f(nullptr,25);QSignalSpy rejected(&f,&FlightStateMachine::transitionRejected);
-        QVERIFY(f.requestTransition(FlightMode::Armed));QVERIFY(f.requestTransition(FlightMode::Takeoff));
-        QTRY_COMPARE(f.mode(),FlightMode::Fault);QCOMPARE(rejected.count(),1);
+    void registrationPayload() {
+        const auto address=QHostAddress(QHostAddress::LocalHost).toIPv4Address();quint32 decoded;quint16 port;
+        auto bytes=encodeRegistration(address,14650);QCOMPARE(bytes.size(),6);
+        QVERIFY(decodeRegistration(bytes,decoded,port));QCOMPARE(decoded,address);QCOMPARE(port,quint16(14650));
+        QVERIFY(!decodeRegistration({},decoded,port));QVERIFY(!decodeRegistration(encodeRegistration(address,0),decoded,port));
     }
     void validation() {
         TelemetryValidator v;Telemetry t;t.timestamp=100000;QString reason;
         QVERIFY(v.validate(1,t,100000,reason));t.timestamp+=100;t.lat=999;QVERIFY(!v.validate(1,t,100100,reason));
-        t.lat=55;t.alt=800;t.gnss=800;QVERIFY(!v.validate(1,t,100100,reason));
-        t.alt=0;t.gnss=100;QVERIFY(!v.validate(1,t,100100,reason));QVERIFY(v.quarantined(1,100101));
-        t.gnss=0;t.timestamp=100200;QVERIFY(!v.validate(1,t,100200,reason));
+        t.lat=55;t.alt=800;QVERIFY(!v.validate(1,t,100100,reason));
+        t.alt=-1;QVERIFY(!v.validate(1,t,100100,reason));QVERIFY(v.quarantined(1,100101));
+        t.alt=0;t.timestamp=100200;QVERIFY(!v.validate(1,t,100200,reason));QVERIFY(v.validate(2,t,100200,reason));
         t.timestamp=110101;QVERIFY(v.validate(1,t,110101,reason));
         t.timestamp+=100;t.alt=std::numeric_limits<double>::quiet_NaN();QVERIFY(!v.validate(1,t,t.timestamp,reason));
         QVERIFY(!v.isFresh(100,3000));QVERIFY(!v.isFresh(4000,3000));
@@ -32,7 +32,7 @@ private slots:
         TelemetryModel model;QSignalSpy updates(&model,&TelemetryModel::telemetryChanged);
         Telemetry t;t.timestamp=QDateTime::currentMSecsSinceEpoch();model.accept(1,t);QCOMPARE(updates.count(),1);
         t.timestamp++;t.lat=999;model.accept(1,t);QCOMPARE(updates.count(),1);
-        t.lat=55;t.alt=800;t.gnss=800;model.accept(1,t);QCOMPARE(updates.count(),1);
+        t.lat=55;t.alt=800;model.accept(1,t);QCOMPARE(updates.count(),1);
     }
     void linkHierarchy() {
         LinkMonitor l;QSignalSpy spy(&l,&LinkMonitor::linkStateChanged);QCOMPARE(l.state(),LinkState::Lost);
@@ -43,11 +43,11 @@ private slots:
     }
     void retryThreeAttemptsAndAck() {
         CommandTracker tracker;QSignalSpy sent(&tracker,&CommandTracker::transmit),timeouts(&tracker,&CommandTracker::commandTimedOut);
-        tracker.sendCommand(FlightMode::Takeoff,30,100);QCOMPARE(sent.count(),1);
+        tracker.sendCommand(quint8(FlightMode::Takeoff),30,100);QCOMPARE(sent.count(),1);
         tracker.checkPending(1100);QCOMPARE(sent.count(),2);QVERIFY(tracker.busy());
         tracker.checkPending(2100);QCOMPARE(sent.count(),3);tracker.checkPending(3100);QCOMPARE(timeouts.count(),1);QVERIFY(!tracker.busy());
-        auto token=tracker.sendCommand(FlightMode::Land,30,3200);QVERIFY(!tracker.onAckReceived(token,FlightMode::Takeoff,true));
-        QVERIFY(tracker.onAckReceived(token,FlightMode::Land,true));QVERIFY(!tracker.busy());QVERIFY(!tracker.onAckReceived(token,FlightMode::Land,true));
+        auto token=tracker.sendCommand(quint8(FlightMode::Land),30,3200);QVERIFY(!tracker.onAckReceived(token,quint8(FlightMode::Takeoff),true));
+        QVERIFY(tracker.onAckReceived(token,quint8(FlightMode::Land),true));QVERIFY(!tracker.busy());QVERIFY(!tracker.onAckReceived(token,quint8(FlightMode::Land),true));
         tracker.checkPending(5000);QCOMPARE(timeouts.count(),1);
     }
     void crcAndProtocol() {

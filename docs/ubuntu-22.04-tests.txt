@@ -1,17 +1,17 @@
-Start testing: Dec 02 10:13 UTC
+Start testing: Dec 02 10:45 UTC
 ----------------------------------------------------------
 1/2 Testing: core_tests
 1/2 Test: core_tests
 Command: "/tmp/practice6/core_tests"
 Directory: /tmp/practice6
-"core_tests" start time: Dec 02 10:13 UTC
+"core_tests" start time: Dec 02 10:45 UTC
 Output:
 ----------------------------------------------------------
 ********* Start testing of Tests *********
 Config: Using QtTest library 6.2.4, Qt 6.2.4 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 11.3.0), ubuntu 22.04
 PASS   : Tests::initTestCase()
 PASS   : Tests::stateMachine()
-PASS   : Tests::takeoffTimeout()
+PASS   : Tests::registrationPayload()
 PASS   : Tests::validation()
 PASS   : Tests::rejectedDoesNotUpdateModel()
 PASS   : Tests::linkHierarchy()
@@ -21,13 +21,13 @@ PASS   : Tests::startupPolicyAndFault()
 PASS   : Tests::udpSequenceWrapAndCorruption()
 PASS   : Tests::csv()
 PASS   : Tests::cleanupTestCase()
-Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 67ms
+Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 16ms
 ********* Finished testing of Tests *********
 <end of output>
-Test time =   0.07 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"core_tests" end time: Dec 02 10:13 UTC
+"core_tests" end time: Dec 02 10:45 UTC
 "core_tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -35,26 +35,38 @@ Test Passed.
 2/2 Test: gui_tests
 Command: "/tmp/practice6/gui_tests"
 Directory: /tmp/practice6
-"gui_tests" start time: Dec 02 10:13 UTC
+"gui_tests" start time: Dec 02 10:45 UTC
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
 ********* Start testing of GuiTests *********
 Config: Using QtTest library 6.2.4, Qt 6.2.4 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 11.3.0), ubuntu 22.04
 PASS   : GuiTests::initTestCase()
-QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::endToEnd() This plugin does not support propagateSizeHints()
-PASS   : GuiTests::endToEnd()
+PASS   : GuiTests::registrationRequired()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
+PASS   : GuiTests::variantThreeEndToEnd()
+QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
+PASS   : GuiTests::quarantineSource()
 PASS   : GuiTests::cleanupTestCase()
-Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 8511ms
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 20276ms
 ********* Finished testing of GuiTests *********
 <end of output>
-Test time =   8.52 sec
+Test time =  20.29 sec
 ----------------------------------------------------------
 Test Passed.
-"gui_tests" end time: Dec 02 10:13 UTC
-"gui_tests" time elapsed: 00:00:08
+"gui_tests" end time: Dec 02 10:45 UTC
+"gui_tests" time elapsed: 00:00:20
 ----------------------------------------------------------
 
-End testing: Dec 02 10:13 UTC
+End testing: Dec 02 10:45 UTC
