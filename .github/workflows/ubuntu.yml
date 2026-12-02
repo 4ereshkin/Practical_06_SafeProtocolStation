@@ -9,9 +9,11 @@ jobs:
       matrix:
         os: [ubuntu-22.04, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Install Qt and build dependencies
+        timeout-minutes: 5
         run: ./setup-ubuntu.sh
       - name: Build
         run: ./build.sh
