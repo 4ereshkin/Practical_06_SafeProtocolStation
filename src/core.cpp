@@ -4,7 +4,9 @@ void setup(QDataStream &s) { s.setVersion(QDataStream::Qt_6_0); s.setByteOrder(Q
 }
 QString modeName(FlightMode m) { return QStringList{"Idle","Armed","Takeoff","Cruise","Return","Land","Fault"}.value(int(m),"Unknown"); }
 QString linkName(LinkState s) { return QStringList{"Normal","Degraded","Lost","Recovering"}.value(int(s)); }
-QString commandName(quint8 c) { return c==CMD_AUTONOMOUS?"AUTONOMOUS_RTL":modeName(FlightMode(c)); }
+QString modeTitle(FlightMode mode) {return QStringList{"Ожидание","Готов к взлёту","Взлёт","Полёт","Возврат","Посадка","Авария"}.value(int(mode));}
+QString linkTitle(LinkState state) {return QStringList{"Связь есть","Канал ухудшается","Нет связи","Восстановление связи"}.value(int(state));}
+QString commandName(quint8 c) {return c==CMD_AUTONOMOUS?"Автономный возврат (RTL)":modeTitle(FlightMode(c));}
 quint16 MyProtocolParser::crc16(const QByteArray &bytes) {
     quint16 crc=0xffff;
     for(auto byte:bytes) { crc^=quint16(quint8(byte))<<8; for(int i=0;i<8;++i) crc=(crc&0x8000)?quint16((crc<<1)^0x1021):quint16(crc<<1); }
@@ -102,18 +104,20 @@ void LinkMonitor::check(qint64 now) {
     else if(now-last_>=1000) change(LinkState::Degraded);
 }
 quint32 CommandTracker::sendCommand(quint8 command,double height,qint64 now) {
-    if(busy()) return 0;
-    PendingCommand p{++nextToken_,command,height,1,now}; pending_[p.token]=p; emit transmit(p); return p.token;
+    if(waiting_)return 0;
+    pending_={++nextToken_,command,height,1,now};waiting_=true;
+    const auto request=pending_;emit transmit(request);return request.token;
 }
 bool CommandTracker::onAckReceived(quint32 token,quint8 command,bool accepted) {
-    auto it=pending_.find(token); if(it==pending_.end() || it->command!=command) return false;
-    pending_.erase(it); emit acknowledged(command,accepted); return true;
+    if(!waiting_ || pending_.token!=token || pending_.command!=command)return false;
+    waiting_=false;emit acknowledged(command,accepted);return true;
 }
 void CommandTracker::checkPending(qint64 now) {
-    for(auto it=pending_.begin();it!=pending_.end();) {
-        if(now-it->sent<1000) {++it;continue;}
-        if(it->attempts>=3) { const auto command=it->command; it=pending_.erase(it); emit commandTimedOut(command,"Подтверждение не получено после 3 отправок"); }
-        else {it->sent=now;++it->attempts; const auto p=*it; ++it;emit transmit(p);}
+    if(!waiting_ || now-pending_.sent<1000)return;
+    if(pending_.attempts==3) {
+        waiting_=false;emit commandTimedOut(pending_.command,"Подтверждение не получено после 3 отправок");
+    } else {
+        pending_.sent=now;++pending_.attempts;emit transmit(pending_);
     }
 }
 MyProtocolManager::MyProtocolManager(QObject *parent):QObject(parent) {
@@ -156,7 +160,7 @@ void MyProtocolManager::sendCommand(PendingCommand c) {
 }
 void FlightLogger::write(QString severity,int sysid,QString message) {
     LogRecord r{QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs),severity,sysid,message};records_.append(r);
-    emit recorded(QString("%1 [%2] sysid=%3 %4").arg(r.time,severity).arg(sysid).arg(message));
+    emit recorded(QString("%1 [%2] Борт %3: %4").arg(QDateTime::currentDateTime().toString("HH:mm:ss"),severity).arg(sysid).arg(message));
 }
 bool FlightLogger::saveToFile(const QString &path) const {
     QSaveFile f(path);if(!f.open(QIODevice::WriteOnly))return false;QTextStream out(&f);out.setGenerateByteOrderMark(true);
@@ -172,9 +176,9 @@ TelemetryModel::TelemetryModel(QObject *parent):QObject(parent) {
     connect(&manager_,&MyProtocolManager::ackReceived,&tracker_,&CommandTracker::onAckReceived);
     connect(&manager_,&MyProtocolManager::recoveryAttempt,this,[this]{emit event("info",1,"Борт RTL: попытка восстановления канала");});
     connect(&tracker_,&CommandTracker::transmit,&manager_,&MyProtocolManager::sendCommand);
-    connect(&tracker_,&CommandTracker::transmit,this,[this](PendingCommand p){emit event("info",1,QString("Команда %1, token %2, отправка %3/3").arg(commandName(p.command)).arg(p.token).arg(p.attempts));});
+    connect(&tracker_,&CommandTracker::transmit,this,[this](PendingCommand p){emit event("info",1,QString("%1: попытка %2 из 3").arg(commandName(p.command)).arg(p.attempts));});
     connect(&tracker_,&CommandTracker::acknowledged,this,[this](quint8 command,bool accepted){
-        emit event(accepted?"info":"warning",1,"ACK "+commandName(command)+(accepted?" принят":" отклонён"));
+        emit event(accepted?"info":"warning",1,commandName(command)+(accepted?": подтверждено":": отклонено"));
         if(command==CMD_AUTONOMOUS) {
             if(accepted) {autonomous_=true;fsm_.autonomousReturn();emit autonomousChanged(true);emit status("Борт в автономном режиме: RTL",false);}
         } else if(!accepted) fsm_.rollback(beforeCommand_);
@@ -184,13 +188,13 @@ TelemetryModel::TelemetryModel(QObject *parent):QObject(parent) {
         if(command!=CMD_AUTONOMOUS)fsm_.rollback(beforeCommand_);
         emit event("critical",1,reason);emit status(reason,true);emit commandAvailabilityChanged();
     });
-    connect(&fsm_,&FlightStateMachine::modeChanged,this,[this](FlightMode m){emit modeChanged(m);emit status("Режим: "+modeName(m),m==FlightMode::Fault);emit commandAvailabilityChanged();emit event("info",1,"Режим: "+modeName(m));});
+    connect(&fsm_,&FlightStateMachine::modeChanged,this,[this](FlightMode m){emit modeChanged(m);emit status("Режим: "+modeTitle(m),m==FlightMode::Fault);emit commandAvailabilityChanged();emit event("info",1,"Режим: "+modeTitle(m));});
     connect(&fsm_,&FlightStateMachine::transitionRejected,this,[this](QString reason){emit status(reason,true);emit event("warning",1,reason);});
     connect(&link_,&LinkMonitor::linkStateChanged,this,[this](LinkState state){
         if(state==LinkState::Degraded || state==LinkState::Lost)autonomyRequested_=true;
         if(state==LinkState::Normal){autonomyRequested_=false;emit status("Связь восстановлена: валидные данные приняты",false);}
         emit linkStateChanged(state);emit commandAvailabilityChanged();
-        emit event(state==LinkState::Lost?"critical":state==LinkState::Degraded?"warning":"info",1,state==LinkState::Normal?"Связь восстановлена":linkName(state));
+        emit event(state==LinkState::Lost?"critical":state==LinkState::Degraded?"warning":"info",1,state==LinkState::Normal?"Связь восстановлена":linkTitle(state));
     });
     timer_.setInterval(100);connect(&timer_,&QTimer::timeout,this,&TelemetryModel::tick);timer_.start();
 }
@@ -228,7 +232,8 @@ void TelemetryModel::accept(int id,Telemetry t) {
 void TelemetryModel::quality(){emit qualityChanged(received_,errors_,lost_);}
 void TelemetryModel::tick() {
     const auto now=QDateTime::currentMSecsSinceEpoch();link_.check(now);tracker_.checkPending(now);
-    if(autonomyRequested_ && !tracker_.busy() && !autonomous_) {
+    const bool flying=fsm_.mode()==FlightMode::Takeoff || fsm_.mode()==FlightMode::Cruise || fsm_.mode()==FlightMode::Return;
+    if(flying && autonomyRequested_ && !tracker_.busy() && !autonomous_) {
         autonomyRequested_=false;
         tracker_.sendCommand(CMD_AUTONOMOUS,30,now);emit commandAvailabilityChanged();
     }

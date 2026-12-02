@@ -1,10 +1,10 @@
-Start testing: Dec 02 13:46 MSK
+Start testing: Dec 02 14:47 MSK
 ----------------------------------------------------------
 1/2 Testing: core_tests
 1/2 Test: core_tests
 Command: "/mnt/d/oni-practices/Practical_06_SafeProtocolStation/build/core_tests"
 Directory: /mnt/d/oni-practices/Practical_06_SafeProtocolStation/build
-"core_tests" start time: Dec 02 13:46 MSK
+"core_tests" start time: Dec 02 14:47 MSK
 Output:
 ----------------------------------------------------------
 ********* Start testing of Tests *********
@@ -21,13 +21,13 @@ PASS   : Tests::startupPolicyAndFault()
 PASS   : Tests::udpSequenceWrapAndCorruption()
 PASS   : Tests::csv()
 PASS   : Tests::cleanupTestCase()
-Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 163ms
+Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 161ms
 ********* Finished testing of Tests *********
 <end of output>
 Test time =   0.18 sec
 ----------------------------------------------------------
 Test Passed.
-"core_tests" end time: Dec 02 13:46 MSK
+"core_tests" end time: Dec 02 14:47 MSK
 "core_tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -35,37 +35,31 @@ Test Passed.
 2/2 Test: gui_tests
 Command: "/mnt/d/oni-practices/Practical_06_SafeProtocolStation/build/gui_tests"
 Directory: /mnt/d/oni-practices/Practical_06_SafeProtocolStation/build
-"gui_tests" start time: Dec 02 13:46 MSK
+"gui_tests" start time: Dec 02 14:47 MSK
 Output:
 ----------------------------------------------------------
 ********* Start testing of GuiTests *********
 Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
 PASS   : GuiTests::initTestCase()
 PASS   : GuiTests::registrationRequired()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-PASS   : GuiTests::variantThreeEndToEnd()
+QWARN  : GuiTests::simpleDemoWindow() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::simpleDemoWindow() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::simpleDemoWindow() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::simpleDemoWindow() This plugin does not support propagateSizeHints()
+PASS   : GuiTests::simpleDemoWindow()
+QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
 QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
 QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
 PASS   : GuiTests::quarantineSource()
 PASS   : GuiTests::cleanupTestCase()
-Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 20632ms
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 20862ms
 ********* Finished testing of GuiTests *********
 <end of output>
-Test time =  20.66 sec
+Test time =  20.89 sec
 ----------------------------------------------------------
 Test Passed.
-"gui_tests" end time: Dec 02 13:47 MSK
+"gui_tests" end time: Dec 02 14:48 MSK
 "gui_tests" time elapsed: 00:00:20
 ----------------------------------------------------------
 
-End testing: Dec 02 13:47 MSK
+End testing: Dec 02 14:48 MSK

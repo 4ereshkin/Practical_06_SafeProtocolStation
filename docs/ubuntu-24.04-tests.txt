@@ -1,10 +1,10 @@
-Start testing: Dec 02 10:45 UTC
+Start testing: Dec 02 11:46 UTC
 ----------------------------------------------------------
 1/2 Testing: core_tests
 1/2 Test: core_tests
 Command: "/tmp/practice6/core_tests"
 Directory: /tmp/practice6
-"core_tests" start time: Dec 02 10:45 UTC
+"core_tests" start time: Dec 02 11:46 UTC
 Output:
 ----------------------------------------------------------
 ********* Start testing of Tests *********
@@ -24,10 +24,10 @@ PASS   : Tests::cleanupTestCase()
 Totals: 12 passed, 0 failed, 0 skipped, 0 blacklisted, 18ms
 ********* Finished testing of Tests *********
 <end of output>
-Test time =   0.02 sec
+Test time =   0.03 sec
 ----------------------------------------------------------
 Test Passed.
-"core_tests" end time: Dec 02 10:45 UTC
+"core_tests" end time: Dec 02 11:46 UTC
 "core_tests" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -35,7 +35,7 @@ Test Passed.
 2/2 Test: gui_tests
 Command: "/tmp/practice6/gui_tests"
 Directory: /tmp/practice6
-"gui_tests" start time: Dec 02 10:45 UTC
+"gui_tests" start time: Dec 02 11:46 UTC
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -43,18 +43,12 @@ QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
 Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
 PASS   : GuiTests::initTestCase()
 PASS   : GuiTests::registrationRequired()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-QWARN  : GuiTests::variantThreeEndToEnd() This plugin does not support propagateSizeHints()
-PASS   : GuiTests::variantThreeEndToEnd()
+QWARN  : GuiTests::simpleDemoWindow() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::simpleDemoWindow() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::simpleDemoWindow() This plugin does not support propagateSizeHints()
+QWARN  : GuiTests::simpleDemoWindow() This plugin does not support propagateSizeHints()
+PASS   : GuiTests::simpleDemoWindow()
+QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
 QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
 QWARN  : GuiTests::quarantineSource() This plugin does not support propagateSizeHints()
 PASS   : GuiTests::quarantineSource()
@@ -65,8 +59,8 @@ Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 20273ms
 Test time =  20.29 sec
 ----------------------------------------------------------
 Test Passed.
-"gui_tests" end time: Dec 02 10:45 UTC
+"gui_tests" end time: Dec 02 11:46 UTC
 "gui_tests" time elapsed: 00:00:20
 ----------------------------------------------------------
 
-End testing: Dec 02 10:45 UTC
+End testing: Dec 02 11:46 UTC

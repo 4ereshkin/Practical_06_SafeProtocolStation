@@ -1,8 +1,4 @@
-param(
-    [ValidateSet('station','simulator','build','tests')][string]$Mode = 'station',
-    [ValidateRange(1,255)][int]$Sysid = 1,
-    [ValidateRange(1,255)][int]$Compid = 1
-)
+param([ValidateSet('station','simulator','demo','build','tests')][string]$Mode = 'demo')
 $ErrorActionPreference = 'Stop'
 $portableRoot = $PSScriptRoot.Replace('\','/')
 $linuxRoot = (wsl -d Debian -- wslpath -u $portableRoot).Trim()
@@ -16,6 +12,8 @@ if ($Mode -eq 'build' -or !(Test-Path (Join-Path $PSScriptRoot 'build/station'))
 if ($Mode -eq 'build') { exit 0 }
 if ($Mode -eq 'tests') {
     wsl -d Debian -- ctest --test-dir "$linuxRoot/build" --output-on-failure
+} elseif ($Mode -eq 'demo') {
+    wsl -d Debian --cd $linuxRoot ./build/station --demo
 } elseif ($Mode -eq 'simulator') {
     wsl -d Debian --cd $linuxRoot ./build/simulator
 } else {

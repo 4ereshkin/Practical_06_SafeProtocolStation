@@ -6,6 +6,8 @@ enum class FlightMode: quint8 { Idle, Armed, Takeoff, Cruise, Return, Land, Faul
 enum class LinkState { Normal, Degraded, Lost, Recovering };
 QString modeName(FlightMode mode);
 QString linkName(LinkState state);
+QString modeTitle(FlightMode mode);
+QString linkTitle(LinkState state);
 constexpr quint8 CMD_AUTONOMOUS=0x80;
 QString commandName(quint8 command);
 Q_DECLARE_METATYPE(FlightMode)
@@ -80,7 +82,7 @@ class CommandTracker: public QObject {
     Q_OBJECT
 public:
     using QObject::QObject;
-    bool busy() const { return !pending_.isEmpty(); }
+    bool busy() const { return waiting_; }
     quint32 sendCommand(quint8 command,double height,qint64 now);
     bool onAckReceived(quint32 token,quint8 command,bool accepted);
     void checkPending(qint64 now);
@@ -89,7 +91,9 @@ signals:
     void acknowledged(quint8 command,bool accepted);
     void commandTimedOut(quint8 command,QString reason);
 private:
-    QMap<quint32,PendingCommand> pending_; quint32 nextToken_=QRandomGenerator::global()->generate();
+    PendingCommand pending_;
+    bool waiting_=false;
+    quint32 nextToken_=QRandomGenerator::global()->generate();
 };
 class MyProtocolManager: public QObject {
     Q_OBJECT
